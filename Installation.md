@@ -1,6 +1,6 @@
 First up, obviously;
 ```
-  npm install --save-dev jsx-control-statements
+  npm install --save-dev jsx-control-statements-jstransform
 ```
 ### Webpack
 For webpack you'll want to `npm install` the existing
@@ -8,7 +8,7 @@ For webpack you'll want to `npm install` the existing
 Loader, setting it to use the control statements visitors like so:
 
 ```
-  {..., loader: 'jsx-loader!jstransform-loader?jsx-control-statements/jstransform'}
+  {..., loader: 'jsx-loader!jstransform-loader?jsx-control-statements-jstransform/jstransform'}
 ```
 
 ### Node-JSX
@@ -17,7 +17,7 @@ server transformer as an additional transform, which you pass in during the inst
 
 ```
 var nodeJsx = require('node-jsx');
-var serverTransformer = require('jsx-control-statements/server-transformer');
+var serverTransformer = require('jsx-control-statements-jstransform/server-transformer');
 
 nodeJsx.install({
   extension: '.jsx',
@@ -30,14 +30,14 @@ As with Webpack, use the Babel plugin if you're using Babel, otherwise you need 
 
 #### Command Line
 ```
-browserify -t [ jstransformify -v jsx-control-statements/jstransform ] app.js > bundle.js
+browserify -t [ jstransformify -v jsx-control-statements-jstransform/jstransform ] app.js > bundle.js
 ```
 
 #### Gulp
 This is a bit more involved given than I can't find a nice way to pass options to gulp-browserify. Unfortunately you have to do something a bit like this:
 ```
 var jstransformify = require('jstransformify');
-var jsxControlStatements = require('jsx-control-statements/jstransform');
+var jsxControlStatements = require('jsx-control-statements-jstransform');
 var reactify = require('reactify'); 
 
 function jsxControlStatementsify(filename) {
